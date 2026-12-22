@@ -1,0 +1,123 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>CheriBee</title>
+<meta name="claude:search" content="CheriBee là web học TOEIC có linh vật ong 3D, giống Parroto. Có đăng nhập và đăng ký dùng chung một giao diện, trang chủ, luyện nghe chép chính tả với 3 mức Easy, Normal, Hard, nút con mắt để xem từ, chấm điểm và ôn lại câu sai sau 3 hoặc 7 ngày. Tông đỏ rượu vang, chạy tốt trên máy tính, iPad và điện thoại.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5a0e17"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#5a0e17;--ac:#e8685f;--ac2:#c0392b;--cr:#ffe9a8;--tx:#fff3ee;--mu:#e3b5ae;--ok:#7be0a0;--bad:#ff8a8a;--cd:#ffffff12;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 700px at 65% 0,#7a1a28,var(--bg) 60%,#3a070d);background-attachment:fixed;color:var(--tx);font:15px/1.5 Poppins,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{margin:.2em 0}.mu{color:var(--mu)}[hidden]{display:none!important}
+.card{background:var(--cd);border:1px solid #ffffff1c;border-radius:28px;padding:20px;backdrop-filter:blur(6px)}
+.btn{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font:600 15px Poppins,system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,var(--ac),var(--ac2));cursor:pointer}
+.btn.g{background:#ffffff1f}.btn.c{background:var(--cr);color:#4a1c24}.btn:disabled{opacity:.5}
+textarea,input,select{font:inherit;font-size:16px;color:var(--tx);background:#00000040;border:1px solid #ffffff26;border-radius:14px;padding:10px 14px;width:100%;min-height:44px}
+.fade{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;max-width:1100px;margin:auto;padding:20px;min-height:100vh}
+.auth .hero{text-align:center}.auth .hero img.m{width:min(380px,80%)}.logo{width:min(340px,85%);height:auto}
+.tabs{display:flex;gap:6px;background:#00000033;border-radius:99px;padding:4px;margin:12px 0}.tabs button{flex:1;border:0;border-radius:99px;padding:9px;min-height:40px;background:none;color:var(--mu);font:600 14px Poppins,system-ui;cursor:pointer}.tabs button.on{background:var(--cr);color:#4a1c24}
+.f{display:grid;gap:10px}.pills{display:flex;gap:8px;flex-wrap:wrap}.pills button{flex:1;min-width:60px}
+.app{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:16px;max-width:1280px;margin:auto}
+.nav{position:sticky;top:16px;align-self:start;display:grid;gap:6px}.nav .logo{width:100%;height:auto;margin-bottom:8px}
+.nav button{display:flex;gap:12px;align-items:center;border:0;background:none;color:var(--mu);padding:12px 14px;border-radius:18px;font:600 15px Poppins,system-ui;cursor:pointer;text-align:left;min-height:44px}.nav button.on{background:var(--cd);color:var(--tx)}.nav b{font-size:20px}
+.hero2{display:grid;grid-template-columns:1fr 200px;align-items:center;gap:10px;background:linear-gradient(120deg,#e8685fcc,#8e2230cc)}.hero2 img{width:200px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:14px}.stats .card{text-align:center;padding:14px}.stats h2{font-size:28px;color:var(--cr)}
+.dg{display:grid;grid-template-columns:1fr 300px;gap:14px}.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.sen{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-end;font-size:19px;padding:14px 0;line-height:1.3}
+.w{display:inline-flex;flex-direction:column;align-items:center}.w input{width:auto;min-height:38px;padding:4px 8px;text-align:center;font-weight:600}
+.eye{border:0;background:none;cursor:pointer;font-size:15px;opacity:.8;min-height:28px;min-width:28px}
+input.ok{border-color:var(--ok);color:var(--ok)}input.half{border-color:var(--cr);color:var(--cr)}input.bad{border-color:var(--bad);color:var(--bad)}input.rev{border-color:#ffffff55;color:var(--mu)}
+.side ol{padding-left:22px;margin:8px 0}.side li{margin:6px 0;font-size:14px}.side img{width:150px;display:block;margin:auto}
+.sc{font-size:34px;font-weight:700;color:var(--cr)}.row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:1000px){.app{grid-template-columns:72px 1fr}.nav span,.nav .logo{display:none}.nav button{justify-content:center;padding:12px 0}.dg{grid-template-columns:1fr}.side img{width:100px}}
+@media(max-width:720px){.auth{grid-template-columns:1fr;padding:14px}.auth .hero img.m{width:150px}.auth .hero h1{font-size:22px}
+.app{grid-template-columns:1fr;padding:12px 12px 96px}.nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#3a070dee;backdrop-filter:blur(10px);border-top:1px solid #ffffff1c}
+.hero2{grid-template-columns:1fr 100px}.hero2 img{width:100px}.sen{font-size:17px}}
+</style></head><body>
+<div id="auth" class="auth"><div class="hero"><img class="logo" src="img/logo.webp" alt="CheriBee"><h1>Học tiếng Anh.<br>Chinh phục TOEIC.</h1><p class="mu">Luyện nghe chép chính tả, ôn lại câu sai đúng lúc.</p><img class="m fade" src="img/wave.webp" alt=""></div>
+<div class="card"><h2 id="at">Tạo tài khoản</h2><div class="tabs"><button id="t1">Đăng nhập</button><button id="t2">Đăng ký</button></div><form class="f" id="fm" onsubmit="return sub(event)"></form></div></div>
+<div id="app" class="app" hidden><nav class="nav" id="nav"></nav><main id="main"></main></div>
+<script>
+const $=s=>document.querySelector(s),LS='cheribee1',IMG={logo:'img/logo.webp',read:'img/read.webp',point:'img/point.webp',celeb:'img/celeb.webp',sleep:'img/sleep.webp'};
+let D;try{D=JSON.parse(localStorage.getItem(LS))}catch(e){}D=D||{u:null,s:{},q:{},n:0,sum:0};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}},esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),DAY=864e5;
+const S=['The marketing team will present the quarterly report on Thursday morning.','Could you send me the revised schedule before the meeting starts?','All employees must submit their expense forms by the end of the month.','We’ll install the new software on every computer this weekend.','The conference room has been reserved for the client presentation.','Please contact the front desk if you need additional assistance.'];
+const norm=w=>w.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']/g,'');
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]};
+/* ---- Đăng nhập / đăng ký (demo, lưu trên máy) ---- */
+let am='up',tg=800;
+function auth(m){am=m;$('#t1').className=m=='in'?'on':'';$('#t2').className=m=='up'?'on':'';$('#at').textContent=m=='up'?'Tạo tài khoản':'Chào mừng trở lại';
+$('#fm').innerHTML=(m=='up'?'<input id="nm" placeholder="Họ và tên">':'')+'<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Mật khẩu (từ 6 ký tự)">'+(m=='up'?'<input id="p2" type="password" placeholder="Nhập lại mật khẩu"><div class="mu">Điểm TOEIC mục tiêu</div><div class="pills">'+[450,650,800,'900+'].map(v=>`<button type="button" class="btn ${parseInt(v)==tg?'c':'g'}" onclick="tg=parseInt('${v}');auth('up')">${v}</button>`).join('')+'</div>':'')+`<button class="btn" type="submit">${m=='up'?'Đăng ký':'Đăng nhập'}</button><div id="er" style="color:var(--bad)"></div>`}
+$('#t1').onclick=()=>auth('in');$('#t2').onclick=()=>auth('up');
+async function sub(e){e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value,er=t=>($('#er').textContent=t,false);
+if(!/^\S+@\S+\.\S+$/.test(em))return er('Email chưa đúng.');if(pw.length<6)return er('Mật khẩu cần từ 6 ký tự.');
+if(am=='up'){if(!$('#nm').value.trim())return er('Vui lòng nhập họ tên.');if(pw!=$('#p2').value)return er('Mật khẩu nhập lại chưa khớp.')}
+try{const r=await API(am=='up'?'register':'login',{method:'POST',body:am=='up'?{name:$('#nm').value.trim(),email:em,password:pw,target:tg}:{email:em,password:pw}});D.u=r.user;D.tk=r.token;save();enter()}catch(x){er(x.message)}return false}
+/* ---- Khung ứng dụng ---- */
+const NAV=[['home','🏠','Trang chủ'],['dict','🎧','Chép chính tả'],['review','🔁','Ôn tập'],['vocab','📚','Từ vựng'],['test','📝','Thi thử']];
+function enter(){if(D.u.role=='admin'&&!NAV.some(n=>n[0]=='admin'))NAV.push(['admin','🛠','Admin']);$('#auth').hidden=true;$('#app').hidden=false;$('#nav').innerHTML=`<img class="logo" src="${IMG.logo}" alt="CheriBee">`+NAV.map(n=>`<button id="n-${n[0]}" onclick="go('${n[0]}')"><b>${n[1]}</b><span>${n[2]}</span></button>`).join('');go(location.hash.slice(1)||'home')}
+const dueIds=()=>Object.keys(D.q).filter(k=>D.q[k].due<=Date.now()).map(Number);
+function go(p){if(!V[p])p='home';location.hash=p;NAV.forEach(n=>$('#n-'+n[0]).className=n[0]==p?'on':'');$('#main').innerHTML=V[p]();if(p=='dict')draw();scrollTo(0,0)}
+const V={home(){const d=dueIds().length,a=D.n?Math.round(D.sum/D.n):0;return`<div class="card hero2"><div><h1>Xin chào, ${esc(D.u.name)}!</h1><p>Mỗi ngày vài câu là đủ. Hôm nay có <b>${d}</b> câu cần ôn.</p><div class="row"><button class="btn c" onclick="start('p')">Bắt đầu chép chính tả</button><button class="btn g" onclick="logout()">Đăng xuất</button>${d?`<button class="btn g" onclick="go('review')">Ôn ${d} câu</button>`:''}</div></div><img class="fade" src="${IMG.point}" alt=""></div>
+<div class="stats"><div class="card"><h2>${D.n}</h2><span class="mu">Lượt làm</span></div><div class="card"><h2>${a}%</h2><span class="mu">Điểm trung bình</span></div><div class="card"><h2>${Object.keys(D.q).length}</h2><span class="mu">Câu trong hàng ôn</span></div><div class="card"><h2>${D.u.tg}</h2><span class="mu">TOEIC mục tiêu</span></div></div>`},
+dict(){return`<div class="dg"><div class="card"><h3>Đề mẫu 01 · Nghe và chép</h3><div class="tabs">${['Easy','Normal','Hard'].map((l,i)=>`<button class="${T.lv==i?'on':''}" onclick="T.lv=${i};draw(1)">${l}</button>`).join('')}</div>
+<div class="ctl"><button class="btn" onclick="say()">▶ Nghe</button><button class="btn g" onclick="T.r=T.r==1?1.25:T.r==1.25?.75:1;go('dict')">⚡ ${T.r}x</button><span class="mu">Câu ${T.i+1}/${T.ids.length}${T.m=='r'?' · ôn tập':''}</span></div>
+<div class="sen" id="sen"></div><div id="fb"></div><div class="row"><button class="btn" id="bc" onclick="check()">Chấm điểm</button><button class="btn c" onclick="rev()">Hiện tất cả từ</button><button class="btn g" onclick="nxt()">Câu tiếp ›</button></div><p class="mu" style="font-size:12px">Bấm 👁 để xem từ đó, từ xem sẽ tính là sai. Âm thanh tạm dùng giọng đọc của trình duyệt; khi có đề thật sẽ dùng file audio.</p></div>
+<div class="card side"><img class="fade" src="${IMG.read}" alt=""><h3>Danh sách câu</h3><ol>${T.ids.map((id,i)=>`<li style="${i==T.i?'color:var(--cr);font-weight:600':''}">${D.s[id]!=null?D.s[id]+'%':'—'} · ${esc(S[id].split(' ').slice(0,4).join(' '))}…</li>`).join('')}</ol></div></div>`},
+review(){const k=Object.keys(D.q),d=dueIds();return`<div class="card"><div class="row" style="align-items:center"><img class="fade" style="width:120px" src="${d.length?IMG.point:IMG.celeb}" alt=""><div><h2>Ôn tập</h2><p class="mu">Câu sai được hẹn ôn lại sau 3 ngày, làm đúng thì sau 7 ngày nữa.</p></div></div>
+${d.length?`<button class="btn" onclick="start('r',${JSON.stringify(d)})">Ôn ngay ${d.length} câu</button>`:'<p>Hôm nay không có câu nào đến hạn. 🎉</p>'}
+<ul>${k.map(i=>`<li>${esc(S[i].slice(0,50))}… <span class="mu">· mốc ${D.q[i].st} ngày · ${D.q[i].due<=Date.now()?'đến hạn':'còn '+Math.ceil((D.q[i].due-Date.now())/DAY)+' ngày'}</span></li>`).join('')||'<li class="mu">Chưa có câu nào. Làm bài chép chính tả, câu dưới 80% sẽ vào đây.</li>'}</ul>
+${k.length?'<button class="btn g" onclick="k2()">Thử nghiệm: coi như đã qua ngày hẹn</button>':''}</div>`},
+vocab:()=>vocabView(),admin:()=>adminView(),test:()=>soon('Thi thử TOEIC 100 câu nghe, 100 câu đọc')};
+const soon=t=>`<div class="card" style="text-align:center"><img class="fade" style="width:220px" src="${IMG.sleep}" alt=""><h2>Sắp ra mắt</h2><p class="mu">${t}</p></div>`;
+const k2=()=>{for(const i in D.q)D.q[i].due=Date.now()-1;save();go('review')};
+/* ---- Chép chính tả ---- */
+let T={ids:[],i:0,lv:0,r:1,m:'p'},W=[],H=[],RV={};
+function start(m,ids){T={ids:ids||S.map((_,i)=>i),i:0,lv:T.lv||0,r:T.r||1,m};go('dict')}
+function draw(re){const t=S[T.ids[T.i]];W=t.split(' ');const n=W.length;
+H=T.lv==2?[...W.keys()]:[...W.keys()].sort((a,b)=>norm(W[b]).length-norm(W[a]).length||a-b).slice(0,Math.max(1,Math.round(n*(T.lv?.6:.3))));RV={};
+$('#sen').innerHTML=W.map((w,i)=>H.includes(i)?`<span class="w"><button class="eye" title="Xem từ" onclick="eye(${i})">👁</button><input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${'*'.repeat(norm(w).length)}" style="width:${norm(w).length+3.5}ch"></span>`:`<span>${esc(w)}</span>`).join('');
+$('#fb').innerHTML='';$('#bc').disabled=false;if(re)go('dict')}
+const inp=i=>document.querySelector(`input[data-i="${i}"]`);
+function eye(i){RV[i]=1;const e=inp(i);e.value=norm(W[i]);e.className='rev';e.readOnly=true}
+const rev=()=>H.forEach(eye);
+function say(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S[T.ids[T.i]]);u.lang='en-US';u.rate=T.r;speechSynthesis.speak(u)}catch(e){}}
+function check(){let pt=0,wr=[];H.forEach(i=>{const a=norm(W[i]),v=norm(inp(i).value),r=RV[i]?0:v==a?1:(a.length>3&&v&&lev(v,a)<=1)?.5:0;pt+=r;inp(i).className=RV[i]?'rev':r==1?'ok':r?'half':'bad';if(r<1)wr.push(a)});
+const sc=Math.round(pt/H.length*100),id=T.ids[T.i];D.n++;D.sum+=sc;D.s[id]=Math.max(D.s[id]||0,sc);
+if(T.m=='r'){const q=D.q[id];if(q)sc>=80?(q.st==3?(q.st=7,q.due=Date.now()+7*DAY):delete D.q[id]):(q.st=3,q.due=Date.now()+3*DAY)}else if(sc<80&&!D.q[id])D.q[id]={st:3,due:Date.now()+3*DAY};
+save();$('#bc').disabled=true;$('#fb').innerHTML=`<div class="sc">${sc}%</div><div>${sc>=80?'Tốt lắm! 🎉':'Câu này sẽ được hẹn ôn lại sau 3 ngày.'}</div>${wr.length?`<p class="mu">Đáp án các từ chưa đúng: <b>${esc(wr.join(', '))}</b></p>`:''}<p class="mu">${esc(S[id])}</p>`}
+function nxt(){if(T.i<T.ids.length-1){T.i++;go('dict')}else go(T.m=='r'?'review':'home')}
+
+/* ---- Gọi máy chủ ---- */
+const API=async(p,o={})=>{const h={Authorization:'Bearer '+(D.tk||'')};if(o.body&&!(o.body instanceof FormData)){h['Content-Type']='application/json';o.body=JSON.stringify(o.body)}const r=await fetch('/api/'+p,{...o,headers:h}),j=await r.json().catch(()=>({}));if(r.status==401&&D.tk)logout();if(!r.ok)throw Error(j.error||'Lỗi máy chủ');return j};
+const logout=()=>{D.u=D.tk=null;save();location.hash='';location.reload()};
+/* ---- Từ vựng: bài > chủ đề > từ; lật thẻ, trắc nghiệm, gõ từ ---- */
+let L=[],SS=null;const shuf=a=>[...a].sort(()=>Math.random()-.5),nW=l=>l.topics.reduce((a,t)=>a+t.words.length,0);
+const vocabView=()=>{setTimeout(loadV,0);return'<div class="card"><h2>Từ vựng</h2><div id="vm">Đang tải…</div></div>'};
+async function loadV(){try{L=await API('lessons')}catch(e){L=[]}
+$('#vm').innerHTML='<button class="btn" onclick="newL()">+ Tạo bài</button>'+(L.map(l=>`<div class="card" style="margin-top:10px"><b>${esc(l.title)}</b> <span class="mu">· ${l.topics.length} chủ đề · ${nW(l)} từ${l.shared?' · của admin':''}</span><div class="row" style="margin-top:8px"><select id="c${l.id}">${[5,10,20,30].map(n=>`<option value="${n}"${n==10?' selected':''}>${n} thẻ/lượt</option>`).join('')}</select>${[['flip','Lật thẻ'],['mcq','Trắc nghiệm'],['type','Gõ từ']].map(m=>`<button class="btn g" onclick="study(${l.id},'${m[0]}')">${m[1]}</button>`).join('')}<button class="btn g" onclick="delL(${l.id})">Xóa</button></div></div>`).join('')||'<p class="mu">Chưa có bài nào. Bấm “+ Tạo bài”.</p>')}
+function newL(){window.AIW=null;$('#vm').innerHTML=`<div class="f"><input id="lt" placeholder="Tên bài (vd: Bài 1 - Văn phòng)"><input id="tn" placeholder="Tên chủ đề (vd: Meetings)"><textarea id="ws" rows="7" placeholder="Mỗi dòng một từ: word - nghĩa tiếng Việt"></textarea><div class="row"><button class="btn g" onclick="ai()">✨ AI tạo từ theo chủ đề</button><button class="btn" onclick="saveL()">Lưu bài</button><button class="btn g" onclick="loadV()">Hủy</button></div><div id="er" style="color:var(--bad)"></div></div>`}
+async function ai(){const tp=$('#tn').value.trim();if(!tp)return $('#er').textContent='Nhập tên chủ đề trước.';$('#er').textContent='AI đang tạo…';try{const w=await API('ai/vocab',{method:'POST',body:{topic:tp,count:15}});window.AIW=w;$('#ws').value=w.map(x=>x.word+' - '+x.vi).join('\n');$('#er').textContent=''}catch(e){$('#er').textContent=e.message}}
+async function saveL(){const ws=$('#ws').value.split('\n').map(l=>l.split(/\s+[-–]\s+/)).filter(a=>a[1]).map(a=>{const x=(window.AIW||[]).find(k=>k.word==a[0].trim())||{};return{word:a[0].trim(),vi:a[1].trim(),ipa:x.ipa||'',example:x.example||''}});
+if(!$('#lt').value.trim()||!ws.length)return $('#er').textContent='Cần tên bài và ít nhất một dòng “word - nghĩa”.';
+try{await API('lessons',{method:'POST',body:{title:$('#lt').value.trim(),topics:[{name:$('#tn').value.trim()||'Chung',words:ws}],shared:D.u.role=='admin'}});loadV()}catch(e){$('#er').textContent=e.message}}
+async function delL(id){await API('lessons/'+id,{method:'DELETE'});loadV()}
+function study(id,m){const l=L.find(x=>x.id==id),all=l.topics.flatMap(t=>t.words);SS={m,all,w:shuf(all).slice(0,+$('#c'+id).value),i:0,ok:0};card()}
+const nx=r=>{if(r==1)SS.ok++;SS.i++;card()};
+function card(){const s=SS,w=s.w[s.i],b=$('#vm');
+if(!w){b.innerHTML=`<div style="text-align:center"><img class="fade" style="width:160px" src="${IMG.celeb}" alt=""><h2>Xong! ${s.ok}/${s.w.length}</h2><button class="btn" onclick="loadV()">Về danh sách</button></div>`;return}
+const hd=`<div class="mu">${s.i+1}/${s.w.length}</div>`;
+if(s.m=='flip')b.innerHTML=hd+`<div class="card" style="text-align:center;cursor:pointer;min-height:170px" onclick="fr.hidden=!fr.hidden;bk.hidden=!bk.hidden"><div id="fr"><h1>${esc(w.word)}</h1><span class="mu">${esc(w.ipa)}</span><p class="mu">Chạm để lật</p></div><div id="bk" hidden><h2>${esc(w.vi)}</h2><p class="mu">${esc(w.example)}</p></div></div><div class="row" style="margin-top:10px"><button class="btn g" onclick="nx(0)">Chưa nhớ</button><button class="btn" onclick="nx(1)">Đã nhớ</button></div>`;
+else if(s.m=='mcq'){const o=shuf([w.vi,...shuf([...new Set(s.all.map(x=>x.vi))].filter(v=>v!=w.vi)).slice(0,3)]);b.innerHTML=hd+`<h1>${esc(w.word)}</h1><div class="f">${o.map(v=>`<button class="btn g" data-v="${esc(v)}" onclick="pick(this)">${esc(v)}</button>`).join('')}</div>`}
+else{b.innerHTML=hd+`<h2>${esc(w.vi)}</h2><input id="ty" autocomplete="off" autocapitalize="off" placeholder="Gõ từ tiếng Anh"><div class="row" style="margin-top:10px"><button class="btn" onclick="tyc()">Kiểm tra</button></div><div id="tf"></div>`}}
+function pick(b){const ok=b.dataset.v==SS.w[SS.i].vi;b.style.background=ok?'#2e8b57':'#a33';if(ok)SS.ok++;document.querySelectorAll('.f .btn').forEach(x=>x.disabled=true);setTimeout(()=>nx(-1),700)}
+function tyc(){const w=SS.w[SS.i],ok=norm($('#ty').value)==norm(w.word);$('#tf').innerHTML=ok?'✅ Đúng!':`❌ Đáp án: <b>${esc(w.word)}</b>`;if(ok)SS.ok++;setTimeout(()=>nx(-1),ok?600:1600)}
+/* ---- Admin: nhập đề TOEIC ---- */
+const mk=b=>b?'✅':'⚠️';
+const adminView=()=>{setTimeout(loadA,0);return`<div class="card"><h2>Admin · Nhập đề TOEIC</h2><div class="f"><input id="an" placeholder="Tên đề (vd: Test 01)"><label class="mu">Đề (PDF, có hình)<input id="af" type="file" accept=".pdf"></label><label class="mu">Đáp án / script (PDF hoặc txt, tùy chọn)<input id="ak" type="file"></label><label class="mu">Audio: chọn nhiều file, tên có part1…part4 hoặc full<input id="aa" type="file" multiple accept="audio/*"></label><label class="mu">Hình Part 1: tên có số câu (q1, q2…)<input id="ai" type="file" multiple accept="image/*"></label><button class="btn" onclick="imp()">Nhập đề bằng AI</button><div id="er" class="mu"></div></div></div><div id="al"></div><div id="ar"></div>`};
+async function loadA(){try{const t=await API('admin/tests');$('#al').innerHTML=t.length?'<div class="card" style="margin-top:14px"><h3>Đề đã nhập</h3><div class="row">'+t.map(x=>`<button class="btn g" onclick="showT(${x.id})">${esc(x.name)} (${x.count})</button>`).join('')+'</div></div>':''}catch(e){}}
+async function imp(){const f=new FormData();f.append('name',$('#an').value);[['af','pdf'],['ak','key'],['aa','audio'],['ai','images']].forEach(([i,n])=>[...$('#'+i).files].forEach(x=>f.append(n,x)));$('#er').textContent='AI đang đọc đề, có thể mất 1–3 phút…';try{const r=await API('admin/import',{method:'POST',body:f});$('#er').textContent='';loadA();showT(r.id)}catch(e){$('#er').textContent=e.message}}
+async function showT(id){const r=await API('admin/tests/'+id);$('#ar').innerHTML=`<div class="card" style="margin-top:14px"><h3>${esc(r.name)}</h3><div style="overflow-x:auto"><table style="width:100%;text-align:center"><tr><th>Part</th><th>Câu</th><th>Đáp án</th><th>Hình</th><th>Audio</th><th>Script</th></tr>${Object.entries(r.report).map(([p,x])=>`<tr><td>${p}</td><td>${mk(x.q==x.exp)} ${x.q}/${x.exp}</td><td>${mk(x.q&&x.ans==x.q)} ${x.ans}</td><td>${p==1?mk(x.img==x.exp)+' '+x.img:'–'}</td><td>${p<5?mk(x.audio):'–'}</td><td>${p<5?mk(x.q&&x.script==x.q)+' '+x.script:'–'}</td></tr>`).join('')}</table></div><h3>Câu lỗi (${r.errors.length})</h3>${r.errors.map(e=>`<div class="card" style="margin:8px 0;padding:12px"><b>Part ${e.part} · câu ${e.n}</b> <span style="color:var(--bad)">${esc(e.why.join(', '))}</span><div class="mu">${esc((e.text||'').slice(0,120))}</div><select onchange="fix(${id},${e.n},this.value)"><option value="">Chọn đáp án</option>${['A','B','C','D'].map(c=>`<option${e.answer==c?' selected':''}>${c}</option>`).join('')}</select></div>`).join('')||'<p>Không có câu lỗi 🎉</p>'}</div>`}
+async function fix(id,n,a){await API(`admin/tests/${id}/q/${n}`,{method:'PUT',body:{answer:a}});showT(id)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(D.u&&D.tk)enter();else auth('up');
+</script></body></html>
